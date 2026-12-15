@@ -73,13 +73,6 @@ public class MyTooltipView : MonoBehaviour, ITooltipView
     }
 }
 ```
-
-当前项目中的实际用法：
-
-- [MaterialSlot.cs](../UI/SiYi/Material/MaterialSlot.cs) 和 [ItemEntityController.cs](../../Z-CardGameFight/4_View/PlayerActionPanelController/ItemEntityController.cs) 是提示来源。
-- [MaterialItemInfo.cs](../UI/SiYi/Material/MaterialItemInfo.cs) 是物品详情视图，内部用对象池获取和归还实例，并处理淡入淡出。
-- 物品详情预制体位于 `Assets/GameMain/UI/Tooltips/MaterialItemInfo.prefab`，需要在对象池配置 `Assets/Resources/GameObjectPool/PoolConfig.asset` 中注册后才能被异步加载。
-
 ## 注意事项
 
 - 视图实例的创建和销毁/回收由来源和视图自身管理，`TooltipSystem` 只负责创建请求、挂载、显示、定位和关闭。
@@ -87,7 +80,3 @@ public class MyTooltipView : MonoBehaviour, ITooltipView
 - 系统强制修改视图根节点的 `CanvasGroup` 状态；视图若需要淡入淡出，请在 `Show` / `Hide` 中自行驱动 `CanvasGroup.alpha`。
 - 来源的物品数据可能在异步创建期间变化；来源应在数据变化时调用 `TooltipSystem.Instance.Hide(this)`，避免展示过期内容（`MaterialSlot` 的内容变更路径均已这样处理）。
 - 系统不处理视图创建失败以外的异常：`Show` / `Hide` 中的异常会被捕获并输出到 Console。
-
-## 元数据
-
-同目录的 [project.json](./project.json) 按 Unity UPM 包清单字段记录模块信息（名称、版本、Unity 版本与依赖）。
