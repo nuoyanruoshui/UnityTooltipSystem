@@ -28,7 +28,27 @@ namespace NuoYan.TooltipSystem
     {
         UniTask<ITooltipView> CreateViewAsync(CancellationToken cancellationToken = default);
     }
-
+    /// <summary>
+    /// Tooltip抽象类 同步创建
+    /// </summary>
+    public abstract class AbstractTooltipProvider : MonoBehaviour, ITooltipProvider
+    {
+        public abstract ITooltipView CreateView();
+    
+        public virtual void OnPointerEnter(PointerEventData eventData) => TooltipSystem.Instance.Show(this);
+    
+        public virtual void OnPointerExit(PointerEventData eventData) => TooltipSystem.Instance.Hide(this);
+    }
+    /// <summary>
+    /// Tooltip抽象类 异步创建
+    /// </summary>
+    public abstract class AbstractAsyncTooltipProvider : MonoBehaviour, IAsyncTooltipProvider
+    {
+        public abstract UniTask<ITooltipView> CreateViewAsync(CancellationToken cancellationToken = default);
+        public virtual void OnPointerEnter(PointerEventData eventData) => TooltipSystem.Instance.Show(this);
+    
+        public virtual void OnPointerExit(PointerEventData eventData) => TooltipSystem.Instance.Hide(this);
+    }
     public interface ITooltipView
     {
         /// <summary>
