@@ -9,7 +9,7 @@ namespace NuoYan.TooltipSystem
     /// <summary>
     /// 提示来源的公共标识，供 ITooltipView.Show 透传使用，不承载创建逻辑。
     /// </summary>
-    public interface ITooltipProviderBase
+    public interface ITooltipProviderBase ：IPointerEnterHandler,IPointerExitHandler
     {
     }
 
